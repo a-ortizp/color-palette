@@ -57,7 +57,8 @@
   "report": ["browser"],
   "engine": "puppeteer",
   "engineOptions": {
-    "args": ["--no-sandbox"]
+    "args": ["--no-sandbox"],
+    "executablePath": "/home/alejo/.cache/puppeteer/chrome/linux-142.0.7444.61/chrome-linux64/chrome"
   },
   "asyncCaptureLimit": 5,
   "asyncCompareLimit": 50,
