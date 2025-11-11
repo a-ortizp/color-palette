@@ -16,6 +16,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "playwright": "^1.56.1",
     "resemblejs": "^5.0.0"
   }
 }
