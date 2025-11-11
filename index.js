@@ -1,3 +1,5 @@
+const fs = require('fs');
+
 function browser(b){
     return `<div class=" browser" id="test0">
     <div class="imgline">
@@ -38,6 +40,7 @@ function createReport(browsers, url){
     </html>`
 }
 const browsers = ["chromium"];
+const url = "http://localhost:4200";
 
-fs.writeFileSync(`./test=results/report.html`, createReport(datetime, resultInfo));
-fs.copyFileSync('./index.css', `./results/${datetime}/index.css`);
+fs.writeFileSync(`./results/report.html`, createReport(browsers, url));
+fs.copyFileSync('./index.css', `./results/index.css`);
