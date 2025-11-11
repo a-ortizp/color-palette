@@ -1,19 +1,34 @@
-// @ts-check
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
+import fs from 'fs';
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
+import { options } from "../vrt.config";
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test.describe("color-pallete", () => {
+  let beforePath = "";
+  let afterPath = "";
+  let comparePath = "";
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
-});
+  test.beforeAll(async ({ browserName }, testInfo) => {
+    beforePath = testInfo.outputPath(`before-${browserName}.png`);
+    afterPath = testInfo.outputPath(`after-${browserName}.png`);
+    comparePath = testInfo.outputPath(`compare-${browserName}.png`);
+  });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  test('vrt', async ({ page }) => {
+    await page.goto("https://monitor177.github.io/color-palette/");
+    await page.screenshot({ path: beforePath });
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+    await page.click("#generate");
+    await page.screenshot({ path: afterPath });
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+    const img1 = PNG.sync.read(fs.readFileSync(beforePath));
+    const img2 = PNG.sync.read(fs.readFileSync(afterPath));
+
+    const { width, height } = img1;
+    const diff = new PNG({ width, height });
+
+    pixelmatch(img1.data, img2.data, diff.data, width, height, options);
+    fs.writeFileSync('diff.png', PNG.sync.write(diff));
+  });
 });
