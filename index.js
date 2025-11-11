@@ -42,5 +42,10 @@ function createReport(browsers, url){
 const browsers = ["chromium"];
 const url = "http://localhost:4200";
 
+// Crear el directorio results si no existe
+if (!fs.existsSync('./results')) {
+    fs.mkdirSync('./results', { recursive: true });
+}
+
 fs.writeFileSync(`./results/report.html`, createReport(browsers, url));
 fs.copyFileSync('./index.css', `./results/index.css`);
