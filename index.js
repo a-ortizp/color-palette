@@ -37,7 +37,7 @@ function createReport(browsers, url){
         </body>
     </html>`
 }
-const browsers = ["chromium", ...];
+const browsers = ["chromium"];
 
 fs.writeFileSync(`./test=results/report.html`, createReport(datetime, resultInfo));
 fs.copyFileSync('./index.css', `./results/${datetime}/index.css`);
