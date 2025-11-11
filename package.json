@@ -1,0 +1,19 @@
+{
+  "name": "color-palette",
+  "version": "1.0.0",
+  "description": "",
+  "main": "colors.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "github-educativa:a-ortizp/color-palette.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0"
+  }
+}
